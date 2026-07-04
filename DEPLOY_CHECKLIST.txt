@@ -1,0 +1,53 @@
+EVE STRUCTURE DEPLOY CHECKLIST
+
+1. SUPABASE
+   Open the SAME Supabase project used by EVE Bias.
+   Run this SQL:
+
+   supabase/eve-structure-schema.sql
+
+2. PATCH EVE BIAS
+   EVE Structure needs raw candle cache.
+
+   In your EVE Bias GitHub project replace:
+
+   netlify/functions/lib/eve-core.js
+
+   with:
+
+   patch/eve-bias/eve-core.js
+
+   Then redeploy EVE Bias.
+
+3. RUN EVE BIAS FIRST
+   Open EVE Bias.
+   Press Scan Now once.
+   This fills Supabase table eve_candle_cache.
+
+4. GITHUB
+   Create a new GitHub repo for EVE Structure.
+   Upload all files from this project.
+
+5. NETLIFY
+   Add new site from GitHub.
+   Build command: npm run build
+   Publish directory: public
+
+6. NETLIFY ENVIRONMENT VARIABLES
+   Add these variables:
+
+   SUPABASE_URL
+   SUPABASE_SERVICE_ROLE_KEY
+   EVE_ADMIN_PASSWORD
+
+   This scanner does NOT need TWELVEDATA_API_KEY.
+
+7. REDEPLOY
+   After variables are added, redeploy the EVE Structure site.
+
+8. TEST
+   Open EVE Structure.
+   Set admin password in the dashboard.
+   Press Scan Now once.
+
+If it says "Waiting for fresh candle cache", EVE Bias has not been patched/redeployed or has not scanned since the patch.

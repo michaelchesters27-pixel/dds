@@ -1,0 +1,25 @@
+EVE STRUCTURE NEEDS RAW CANDLE CACHE
+
+EVE Structure does not call Twelve Data. It reads H1/M15/M5 candles from Supabase table:
+
+public.eve_candle_cache
+
+To make that table update, update your EVE Bias scanner with this patch:
+
+1. In your EVE Bias GitHub project, open:
+   netlify/functions/lib/eve-core.js
+
+2. Replace the whole file with:
+   patch/eve-bias/eve-core.js
+
+3. In Supabase, run:
+   supabase/eve-structure-schema.sql
+
+4. Redeploy EVE Bias.
+
+5. Press Scan Now on EVE Bias once.
+
+6. Then open EVE Structure and press Scan Now.
+
+If you do not patch EVE Bias, EVE Structure will deploy but will show:
+"Waiting for fresh candle cache"
